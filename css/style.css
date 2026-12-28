@@ -1,390 +1,193 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap');
-
-/* ==============================
-   GLOBAL
-============================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap');
 
 :root {
-  --black: #000000;
-  --panel: #080808;
-  --border: #252525;
-  --text: #f5f5f5;
-  --muted: #858585;
-  --radius: 9px;
-  --sidebar-width: 340px;
+    --background: #000;
+    --panel: #0a0a0a;
+    --border: #222;
+    --text: #fff;
+    --muted: #888;
 }
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 html,
 body {
-  width: 100%;
-  min-height: 100%;
-  margin: 0;
-  padding: 0;
-  background: var(--black);
-  color: var(--text);
-  font-family: 'Inter', sans-serif;
-  -webkit-font-smoothing: antialiased;
+    margin: 0;
+    min-height: 100%;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
 }
 
 body {
-  min-height: 100vh;
+    min-height: 100vh;
 }
 
-/* ==============================
-   MAIN SIDE-BY-SIDE LAYOUT
-============================== */
+/* LAYOUT */
 
 .app {
-  display: grid;
-  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-  width: 100%;
-  min-height: 100vh;
-  background: var(--black);
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    min-height: 100vh;
+    background: var(--background);
 }
 
-/* ==============================
-   LEFT EDITOR PANEL
-============================== */
+/* EDITOR */
 
 .editor {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  min-width: 0;
-  min-height: 100vh;
-  padding: 32px 24px;
-  background: #050505;
-  border-right: 1px solid var(--border);
-}
-
-.brand-label {
-  margin-bottom: 34px;
-  color: #999;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-}
-
-.editor-heading {
-  margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 24px;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
 }
 
 .editor h1 {
-  margin: 0 0 9px;
-  font-size: 23px;
-  font-weight: 500;
-  letter-spacing: -0.7px;
+    margin: 0 0 28px;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.5px;
 }
-
-.description {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-/* ==============================
-   TOOL SECTION
-============================== */
 
 .editor-section {
-  margin-bottom: 14px;
-  padding: 18px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-.section-heading {
-  margin-bottom: 19px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
-  color: #aaa;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1.2px;
+    margin-bottom: 20px;
 }
 
 .form-group {
-  margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 .form-group:last-child {
-  margin-bottom: 0;
+    margin-bottom: 0;
 }
-
-/* ==============================
-   FORM LABELS
-============================== */
 
 .editor label {
-  display: block;
-  margin-bottom: 9px;
-  color: #ccc;
-  font-size: 11px;
-  font-weight: 500;
+    display: block;
+    margin-bottom: 9px;
+    color: #ccc;
+    font-size: 12px;
+    font-weight: 500;
 }
 
-/* ==============================
-   TEXT INPUTS
-============================== */
+/* INPUTS */
 
 textarea,
 input[type="text"] {
-  display: block;
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #303030;
-  border-radius: 7px;
-  outline: none;
-  background: #030303;
-  color: #fff;
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  line-height: 1.7;
-  transition: border-color 0.2s ease;
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    outline: none;
+    background: #000;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
 }
 
 textarea {
-  min-height: 120px;
-  resize: vertical;
+    min-height: 130px;
+    resize: vertical;
 }
 
 textarea:focus,
 input[type="text"]:focus {
-  border-color: #777;
+    border-color: #666;
 }
 
 textarea::placeholder,
 input::placeholder {
-  color: #555;
+    color: #666;
 }
 
-.helper {
-  margin: 9px 0 0;
-  color: #666;
-  font-size: 10px;
-  line-height: 1.6;
-}
-
-/* ==============================
-   BUTTONS
-============================== */
+/* BUTTONS */
 
 .editor-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
 }
 
 button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid #353535;
-  border-radius: 7px;
-  background: #111;
-  color: #eee;
-  font-family: 'Inter', sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    background: #151515;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
 }
 
 button:hover {
-  background: #222;
-  border-color: #555;
+    background: #222;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }
 
 .export {
-  background: #fff;
-  border-color: #fff;
-  color: #000;
-  font-weight: 600;
+    background: #fff;
+    border-color: #fff;
+    color: #000;
+    font-weight: 600;
 }
 
 .export:hover {
-  background: #ddd;
-  border-color: #ddd;
+    background: #ddd;
 }
 
 .reset {
-  background: transparent;
-  color: #999;
+    background: transparent;
+    color: #999;
 }
 
-.reset:hover {
-  color: #fff;
-}
-
-/* ==============================
-   EDITOR FOOTER
-============================== */
-
-.editor-footer {
-  margin-top: auto;
-  padding-top: 28px;
-  color: #555;
-  font-size: 9px;
-  letter-spacing: 1px;
-}
-
-/* ==============================
-   RIGHT PREVIEW PANEL
-============================== */
+/* PREVIEW */
 
 .preview {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  min-width: 0;
-  min-height: 100vh;
-  padding: 42px 48px;
-  background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 40px;
+    background: #000;
 }
-
-/* ==============================
-   PREVIEW HEADER
-============================== */
-
-.preview-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto 20px;
-  padding: 16px 18px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-.preview-title h2 {
-  margin: 0 0 5px;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.preview-title span {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.preview-meta {
-  color: #888;
-  font-size: 10px;
-}
-
-/* ==============================
-   PREVIEW CANVAS
-============================== */
 
 .canvas-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 28px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+    width: 100%;
+    max-width: 1200px;
 }
 
 #artwork {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  background: #000;
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #000;
 }
 
-/* ==============================
-   PREVIEW FOOTER
-============================== */
-
-.preview-footer {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  max-width: 1200px;
-  margin: 16px auto 0;
-  color: #666;
-  font-size: 10px;
-  letter-spacing: 0.8px;
-}
-
-/* ==============================
-   MEDIUM SCREENS
-============================== */
-
-@media (max-width: 1000px) {
-  :root {
-    --sidebar-width: 290px;
-  }
-
-  .editor {
-    padding: 28px 20px;
-  }
-
-  .preview {
-    padding: 28px 20px;
-  }
-
-  .canvas-container {
-    padding: 16px;
-  }
-}
-
-/* ==============================
-   MOBILE SCREENS
-============================== */
+/* MOBILE */
 
 @media (max-width: 700px) {
-  .app {
-    display: flex;
-    flex-direction: column;
-  }
+    .app {
+        grid-template-columns: 1fr;
+    }
 
-  .editor {
-    width: 100%;
-    min-height: auto;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+    .editor {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
 
-  .editor-footer {
-    margin-top: 30px;
-  }
-
-  .preview {
-    width: 100%;
-    min-height: auto;
-    padding: 24px 16px;
-  }
-
-  .canvas-container {
-    padding: 10px;
-  }
-
-  .preview-topbar {
-    padding: 14px;
-  }
-
-  .preview-footer {
-    font-size: 9px;
-  }
+    .preview {
+        min-height: auto;
+        padding: 24px 16px;
+    }
 }
