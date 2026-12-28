@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap');
 
+/* ==============================
+   GLOBAL
+============================== */
+
 :root {
   --black: #000000;
   --panel: #080808;
@@ -7,6 +11,7 @@
   --text: #f5f5f5;
   --muted: #858585;
   --radius: 9px;
+  --sidebar-width: 340px;
 }
 
 * {
@@ -15,8 +20,10 @@
 
 html,
 body {
-  margin: 0;
+  width: 100%;
   min-height: 100%;
+  margin: 0;
+  padding: 0;
   background: var(--black);
   color: var(--text);
   font-family: 'Inter', sans-serif;
@@ -27,21 +34,28 @@ body {
   min-height: 100vh;
 }
 
-/* SPLIT SCREEN */
+/* ==============================
+   MAIN SIDE-BY-SIDE LAYOUT
+============================== */
 
 .app {
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  min-height: 100vh;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   width: 100%;
-  background: #000;
+  min-height: 100vh;
+  background: var(--black);
 }
 
-/* LEFT TOOLS PANEL */
+/* ==============================
+   LEFT EDITOR PANEL
+============================== */
 
 .editor {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
   padding: 32px 24px;
   background: #050505;
   border-right: 1px solid var(--border);
@@ -73,7 +87,9 @@ body {
   line-height: 1.7;
 }
 
-/* TOOL SECTIONS */
+/* ==============================
+   TOOL SECTION
+============================== */
 
 .editor-section {
   margin-bottom: 14px;
@@ -101,7 +117,9 @@ body {
   margin-bottom: 0;
 }
 
-/* LABELS */
+/* ==============================
+   FORM LABELS
+============================== */
 
 .editor label {
   display: block;
@@ -111,7 +129,9 @@ body {
   font-weight: 500;
 }
 
-/* INPUTS */
+/* ==============================
+   TEXT INPUTS
+============================== */
 
 textarea,
 input[type="text"] {
@@ -151,35 +171,9 @@ input::placeholder {
   line-height: 1.6;
 }
 
-/* SLIDERS */
-
-input[type="range"] {
-  width: 100%;
-  margin: 12px 0 4px;
-  accent-color: white;
-  cursor: pointer;
-}
-
-/* FILE UPLOAD */
-
-input[type="file"] {
-  width: 100%;
-  color: #888;
-  font-size: 10px;
-}
-
-input[type="file"]::file-selector-button {
-  padding: 9px 12px;
-  margin-right: 8px;
-  border: 1px solid #333;
-  border-radius: 6px;
-  background: #151515;
-  color: #fff;
-  font-size: 10px;
-  cursor: pointer;
-}
-
-/* BUTTONS */
+/* ==============================
+   BUTTONS
+============================== */
 
 .editor-actions {
   display: flex;
@@ -203,7 +197,7 @@ button {
   font-size: 11px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 button:hover {
@@ -232,7 +226,9 @@ button:hover {
   color: #fff;
 }
 
-/* SIDEBAR FOOTER */
+/* ==============================
+   EDITOR FOOTER
+============================== */
 
 .editor-footer {
   margin-top: auto;
@@ -242,19 +238,25 @@ button:hover {
   letter-spacing: 1px;
 }
 
-/* RIGHT PREVIEW PANEL */
+/* ==============================
+   RIGHT PREVIEW PANEL
+============================== */
 
 .preview {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
+  width: 100%;
   min-width: 0;
   min-height: 100vh;
   padding: 42px 48px;
-  background: #000;
+  background: var(--black);
 }
 
-/* PREVIEW HEADER */
+/* ==============================
+   PREVIEW HEADER
+============================== */
 
 .preview-topbar {
   display: flex;
@@ -264,7 +266,7 @@ button:hover {
   max-width: 1200px;
   margin: 0 auto 20px;
   padding: 16px 18px;
-  background: #080808;
+  background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
@@ -285,7 +287,9 @@ button:hover {
   font-size: 10px;
 }
 
-/* PREVIEW CANVAS */
+/* ==============================
+   PREVIEW CANVAS
+============================== */
 
 .canvas-container {
   display: flex;
@@ -295,7 +299,7 @@ button:hover {
   max-width: 1200px;
   margin: 0 auto;
   padding: 28px;
-  background: #080808;
+  background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
@@ -304,10 +308,13 @@ button:hover {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
   background: #000;
 }
 
-/* PREVIEW FOOTER */
+/* ==============================
+   PREVIEW FOOTER
+============================== */
 
 .preview-footer {
   display: flex;
@@ -320,11 +327,17 @@ button:hover {
   letter-spacing: 0.8px;
 }
 
-/* RESPONSIVE */
+/* ==============================
+   MEDIUM SCREENS
+============================== */
 
-@media (max-width: 900px) {
-  .app {
-    grid-template-columns: 290px minmax(0, 1fr);
+@media (max-width: 1000px) {
+  :root {
+    --sidebar-width: 290px;
+  }
+
+  .editor {
+    padding: 28px 20px;
   }
 
   .preview {
@@ -336,6 +349,10 @@ button:hover {
   }
 }
 
+/* ==============================
+   MOBILE SCREENS
+============================== */
+
 @media (max-width: 700px) {
   .app {
     display: flex;
@@ -343,16 +360,31 @@ button:hover {
   }
 
   .editor {
+    width: 100%;
+    min-height: auto;
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
 
+  .editor-footer {
+    margin-top: 30px;
+  }
+
   .preview {
+    width: 100%;
     min-height: auto;
     padding: 24px 16px;
   }
 
   .canvas-container {
     padding: 10px;
+  }
+
+  .preview-topbar {
+    padding: 14px;
+  }
+
+  .preview-footer {
+    font-size: 9px;
   }
 }
