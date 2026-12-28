@@ -1,1 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vantage Canada | Quote Maker</title>
 
+<!-- Lora Typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.app {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    min-height: 100vh;
+}
+
+/* EDITOR */
+
+.editor {
+    background: #171717;
+    padding: 30px 24px;
+    border-right: 1px solid #333;
+}
+
+.brand-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #999;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.description {
+    font-size: 12px;
+    color: #999;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    color: #ccc;
+    margin: 20px 0 8px;
+}
+
+textarea,
+input {
+    width: 100%;
+    padding: 12px;
+    background: #222;
+    border: 1px solid #444;
+    border-radius: 5px;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+textarea {
+    height: 125px;
+    resize: vertical;
+}
+
+textarea:focus,
+input:focus {
+    border-color: #aaa;
+}
+
+input[type="range"] {
+    padding: 0;
+    accent-color: white;
+}
+
+.helper {
+    font-size: 10px;
+    color: #888;
+    line-height: 1.5;
+    margin-top: 7px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.export {
+    background: white;
+    color: black;
+}
+
+.reset {
+    background: #333;
+    color: white;
+}
+
+/* PREVIEW */
+
+.preview {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+    min-width: 0;
+}
+
+.preview-header {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    justify-content: space-between;
+    color: #999;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.canvas-container {
+    width: 100%;
+    max-width: 1100px;
+    background: black;
+}
+
+svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.preview-footer {
+    width: 100%;
+    max-width: 1100px;
+    text-align: right;
+    color: #777;
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+@media(max-width: 760px) {
+    .app {
+        grid-template-columns: 1fr;
+    }
+
+    .editor {
+        border-right: none;
+        border-bottom: 1px solid #333;
+    }
+
+    .preview {
+        padding: 20px 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- EDITING PANEL -->
+
+    <aside class="editor">
+
+        <div class="brand-label">VANTAGE CANADA / STUDIO</div>
+
+        <h1>Quote Maker</h1>
+
+        <p class="description">
+            Create branded quotation graphics using the
+            official Vantage Canada visual identity.
+        </p>
+
+        <label for="quote">Quotation</label>
+
+        <textarea id="quote">Insert quote here</textarea>
+
+        <div class="helper">
+            Your quotation will automatically wrap and resize
+            to fit the composition.
+        </div>
+
+        <label for="attribution">Attribution</label>
+
+        <input
+            type="text"
+            id="attribution"
+            value="Vantage Canada"
+            placeholder="Enter attribution"
+        >
+
+        <label for="fontSize">Quotation size</label>
+
+        <input
+            type="range"
+            id="fontSize"
+            min="38"
+            max="66"
+            value="54"
+        >
+
+        <label for="quotePosition">Vertical positioning</label>
+
+        <input
+            type="range"
+            id="quotePosition"
+            min="235"
+            max="430"
+            value="276"
+        >
+
+        <label for="logoUpload">Brand mark</label>
+
+        <input
+            type="file"
+            id="logoUpload"
+            accept="image/png,image/webp,image/svg+xml"
+        >
+
+        <div class="helper">
+            The supplied emblem is loaded by default.
+            Upload another version if needed.
+        </div>
+
+        <button class="export" id="export">
+            EXPORT PNG · 1600 × 900
+        </button>
+
+        <button class="reset" id="reset">
+            RESET TEMPLATE
+        </button>
+
+    </aside>
+
+
+    <!-- LIVE PREVIEW -->
+
+    <main class="preview">
+
+        <div class="preview-header">
+            <span>LIVE PREVIEW</span>
+            <span>16:9 · 1600 × 900</span>
+        </div>
+
+        <div class="canvas-container">
+
+            <svg
+                id="artwork"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 1600 900"
+            >
+
+                <!-- BLACK BACKGROUND -->
+
+                <rect
+                    width="1600"
+                    height="900"
+                    fill="#000000"
+                />
+
+                <!-- OPENING QUOTATION MARK -->
+
+                <text
+                    x="91"
+                    y="187"
+                    fill="#FFFFFF"
+                    font-family="Lora, Georgia, serif"
+                    font-size="146"
+                    font-weight="600"
+                >“</text>
+
+
+                <!-- QUOTATION -->
+
+                <text
+                    id="quoteOutput"
+                    x="91"
+                    y="316"
+                    fill="#FFFFFF"
+                    font-family="Lora, Georgia, serif"
+                    font-size="54"
+                    font-weight="400"
+                >
+                    <tspan x="91">Insert quote here</tspan>
+                </text>
+
+
+                <!-- ATTRIBUTION -->
+
+                <g fill="#FFFFFF">
+
+                    <rect
+                        x="112"
+                        y="760"
+                        width="61"
+                        height="6"
+                    />
+
+                    <text
+                        id="attributionOutput"
+                        x="208"
+                        y="777"
+                        font-family="Arial, Helvetica, sans-serif"
+                        font-size="47"
+                        font-weight="700"
+                    >Vantage Canada</text>
+
+                </g>
+
+
+                <!-- OFFICIAL BRAND MARK -->
+
+                <image
+                    id="brandMark"
+                    href="Vantage Canada Profile Picture.webp"
+                    x="1390"
+                    y="700"
+                    width="220"
+                    height="220"
+                    preserveAspectRatio="xMidYMid meet"
+                />
+
+            </svg>
+
+        </div>
+
+        <div class="preview-footer">
+            VANTAGE CANADA · QUOTATION SERIES
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+const quoteInput = document.getElementById("quote");
+const attributionInput = document.getElementById("attribution");
+
+const quoteOutput = document.getElementById("quoteOutput");
+const attributionOutput = document.getElementById("attributionOutput");
+
+const fontSizeInput = document.getElementById("fontSize");
+const positionInput = document.getElementById("quotePosition");
+
+const brandMark = document.getElementById("brandMark");
+
+const svgNS = "http://www.w3.org/2000/svg";
+
+let uploadedLogo = null;
+
+
+/* TEXT WRAPPING */
+
+function wrapText(text, fontSize) {
+
+    const maxWidth = 1410;
+    const estimatedCharacterWidth = fontSize * 0.52;
+
+    const maxCharacters = Math.max(
+        15,
+        Math.floor(maxWidth / estimatedCharacterWidth)
+    );
+
+    const words = text.trim().split(/\s+/).filter(Boolean);
+
+    const lines = [];
+    let currentLine = "";
+
+    words.forEach(word => {
+
+        const candidate = currentLine
+            ? currentLine + " " + word
+            : word;
+
+        if (
+            candidate.length > maxCharacters &&
+            currentLine !== ""
+        ) {
+            lines.push(currentLine);
+            currentLine = word;
+        } else {
+            currentLine = candidate;
+        }
+
+    });
+
+    if (currentLine) {
+        lines.push(currentLine);
+    }
+
+    return lines.length ? lines : [""];
+}
+
+
+/* UPDATE PREVIEW */
+
+function updatePreview() {
+
+    const text = quoteInput.value;
+
+    const baseSize = Number(fontSizeInput.value);
+
+    const yPosition = Number(positionInput.value);
+
+    let fontSize = baseSize;
+
+    let lines = wrapText(text, fontSize);
+
+    // Reduce size when the quote becomes very long.
+
+    if (lines.length > 4) {
+
+        fontSize = Math.max(
+            30,
+            baseSize * (4 / lines.length)
+        );
+
+        lines = wrapText(text, fontSize);
+
+    }
+
+    const lineHeight = fontSize * 1.22;
+
+    quoteOutput.replaceChildren();
+
+    quoteOutput.setAttribute(
+        "font-size",
+        fontSize
+    );
+
+    quoteOutput.setAttribute(
+        "y",
+        yPosition
+    );
+
+    lines.forEach((line, index) => {
+
+        const span = document.createElementNS(
+            svgNS,
+            "tspan"
+        );
+
+        span.setAttribute("x", "91");
+
+        span.setAttribute(
+            "dy",
+            index === 0 ? "0" : lineHeight
+        );
+
+        span.textContent = line;
+
+        quoteOutput.appendChild(span);
+
+    });
+
+
+    // ATTRIBUTION
+
+    const attribution = attributionInput.value;
+
+    attributionOutput.textContent = attribution;
+
+    let attributionSize = 47;
+
+    while (
+        attributionSize > 25 &&
+        attribution.length * attributionSize * 0.58 > 1260
+    ) {
+        attributionSize--;
+    }
+
+    attributionOutput.setAttribute(
+        "font-size",
+        attributionSize
+    );
+
+}
+
+
+/* BRAND MARK UPLOAD */
+
+document.getElementById("logoUpload").addEventListener(
+    "change",
+    event => {
+
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        const reader = new FileReader();
+
+        reader.onload = () => {
+
+            uploadedLogo = reader.result;
+
+            brandMark.setAttribute(
+                "href",
+                uploadedLogo
+            );
+
+        };
+
+        reader.readAsDataURL(file);
+
+    }
+);
+
+
+/* LISTENERS */
+
+quoteInput.addEventListener("input", updatePreview);
+
+attributionInput.addEventListener("input", updatePreview);
+
+fontSizeInput.addEventListener("input", updatePreview);
+
+positionInput.addEventListener("input", updatePreview);
+
+
+/* RESET */
+
+document.getElementById("reset").addEventListener(
+    "click",
+    () => {
+
+        quoteInput.value = "Insert quote here";
+
+        attributionInput.value = "Vantage Canada";
+
+        fontSizeInput.value = 54;
+
+        positionInput.value = 276;
+
+        uploadedLogo = null;
+
+        document.getElementById("logoUpload").value = "";
+
+        brandMark.setAttribute(
+            "href",
+            "Vantage Canada Profile Picture.webp"
+        );
+
+        updatePreview();
+
+    }
+);
+
+
+/* PNG EXPORT */
+
+document.getElementById("export").addEventListener(
+    "click",
+    async () => {
+
+        const exportButton = document.getElementById("export");
+
+        exportButton.textContent = "PREPARING EXPORT...";
+
+        try {
+
+            // Wait for web fonts.
+
+            if (document.fonts) {
+                await document.fonts.ready;
+            }
+
+            // Clone the SVG.
+
+            const svgClone = document
+                .getElementById("artwork")
+                .cloneNode(true);
+
+            svgClone.setAttribute("width", "1600");
+            svgClone.setAttribute("height", "900");
+
+            // Embed the currently selected logo.
+
+            const logo = svgClone.querySelector("#brandMark");
+
+            if (uploadedLogo) {
+                logo.setAttribute("href", uploadedLogo);
+            }
+
+            const svgString = new XMLSerializer()
+                .serializeToString(svgClone);
+
+            const svgBlob = new Blob(
+                [svgString],
+                {
+                    type: "image/svg+xml;charset=utf-8"
+                }
+            );
+
+            const svgURL = URL.createObjectURL(svgBlob);
+
+            const image = new Image();
+
+            image.onload = () => {
+
+                const canvas = document.createElement("canvas");
+
+                canvas.width = 1600;
+                canvas.height = 900;
+
+                const context = canvas.getContext("2d");
+
+                context.fillStyle = "#000000";
+
+                context.fillRect(0, 0, 1600, 900);
+
+                context.drawImage(
+                    image,
+                    0,
+                    0,
+                    1600,
+                    900
+                );
+
+                URL.revokeObjectURL(svgURL);
+
+                canvas.toBlob(blob => {
+
+                    if (!blob) {
+                        throw new Error("PNG export failed.");
+                    }
+
+                    const downloadURL = URL.createObjectURL(blob);
+
+                    const link = document.createElement("a");
+
+                    link.href = downloadURL;
+
+                    link.download = "vantage-canada-quote.png";
+
+                    link.click();
+
+                    setTimeout(
+                        () => URL.revokeObjectURL(downloadURL),
+                        1000
+                    );
+
+                    exportButton.textContent =
+                        "EXPORT PNG · 1600 × 900";
+
+                }, "image/png");
+
+            };
+
+            image.onerror = () => {
+
+                URL.revokeObjectURL(svgURL);
+
+                throw new Error(
+                    "Could not render the artwork. Check the logo file."
+                );
+
+            };
+
+            image.src = svgURL;
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert(
+                "Export failed. Check that your browser can access the logo and fonts."
+            );
+
+            exportButton.textContent =
+                "EXPORT PNG · 1600 × 900";
+
+        }
+
+    }
+);
+
+
+/* INITIALIZE */
+
+updatePreview();
+
+</script>
+
+</body>
+</html>
