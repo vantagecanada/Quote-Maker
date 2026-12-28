@@ -1,168 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap');
+
+:root {
+  --background: #f5f6f8;
+  --surface: #ffffff;
+  --text: #17191d;
+  --muted: #777e89;
+  --border: #e7e9ed;
+  --accent: #20252d;
+  --radius: 14px;
+}
+
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    background: #111;
-    color: white;
-    font-family: Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* Main application layout */
 
 .app {
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    min-height: 100vh;
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 48px 40px;
 }
 
-/* EDITOR */
+header {
+  margin-bottom: 36px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Workspace */
+
+.workspace {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* Editor panel */
 
 .editor {
-    background: #171717;
-    padding: 30px 24px;
-    border-right: 1px solid #333;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(20, 25, 35, 0.03);
 }
 
-.brand-label {
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #999;
-    margin-bottom: 12px;
+.editor h2 {
+  margin: 0 0 24px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
 }
 
-h1 {
-    font-size: 23px;
-    margin: 0 0 10px;
-}
-
-.description {
-    font-size: 12px;
-    color: #999;
-    line-height: 1.6;
-    margin-bottom: 30px;
+.form-group {
+  margin-bottom: 22px;
 }
 
 label {
-    display: block;
-    font-size: 12px;
-    color: #ccc;
-    margin: 20px 0 8px;
+  display: block;
+  margin-bottom: 9px;
+  color: #414650;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 textarea,
-input {
-    width: 100%;
-    padding: 12px;
-    background: #222;
-    border: 1px solid #444;
-    border-radius: 5px;
-    color: white;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    outline: none;
+input[type="text"] {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 textarea {
-    height: 125px;
-    resize: vertical;
+  min-height: 150px;
+  resize: vertical;
 }
 
 textarea:focus,
-input:focus {
-    border-color: #aaa;
+input[type="text"]:focus {
+  border-color: #8993a2;
+  box-shadow: 0 0 0 3px rgba(80, 100, 130, 0.08);
 }
 
-input[type="range"] {
-    padding: 0;
-    accent-color: white;
-}
-
-.helper {
-    font-size: 10px;
-    color: #888;
-    line-height: 1.5;
-    margin-top: 7px;
-}
+/* Buttons */
 
 button {
-    width: 100%;
-    padding: 13px;
-    border-radius: 5px;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 12px;
-    margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 
-.export {
-    background: white;
-    color: black;
+button:hover {
+  background: #f4f5f7;
+  border-color: #d2d6dc;
 }
 
-.reset {
-    background: #333;
-    color: white;
+button:active {
+  transform: translateY(1px);
 }
 
-/* PREVIEW */
+button.primary {
+  width: 100%;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
 
-.preview {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 35px;
-    min-width: 0;
+button.primary:hover {
+  background: #343b46;
+}
+
+button.secondary {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* Preview panel */
+
+.preview-panel {
+  min-width: 0;
 }
 
 .preview-header {
-    width: 100%;
-    max-width: 1100px;
-    display: flex;
-    justify-content: space-between;
-    color: #999;
-    font-size: 11px;
-    letter-spacing: 1px;
-    margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
 }
 
-.canvas-container {
-    width: 100%;
-    max-width: 1100px;
-    background: #000;
+.preview-header h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
 }
 
-svg {
-    display: block;
-    width: 100%;
-    height: auto;
+.preview-header span {
+  color: var(--muted);
+  font-size: 11px;
 }
 
-.preview-footer {
-    width: 100%;
-    max-width: 1100px;
-    text-align: right;
-    color: #777;
-    font-size: 10px;
-    margin-top: 12px;
+/* Quote preview */
+
+.preview-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  padding: 32px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #e9ebef;
 }
 
-/* MOBILE */
+#quoteCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+}
 
-@media(max-width: 760px) {
+/* Responsive layout */
 
-    .app {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 900px) {
+  .app {
+    padding: 32px 24px;
+  }
 
-    .editor {
-        border-right: none;
-        border-bottom: 1px solid #333;
-    }
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
 
-    .preview {
-        padding: 20px 12px;
-    }
+  .editor {
+    order: 2;
+  }
 
+  .preview-panel {
+    order: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .app {
+    padding: 24px 16px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+
+  .editor {
+    padding: 20px;
+  }
+
+  .preview-container {
+    min-height: auto;
+    padding: 12px;
+  }
 }
