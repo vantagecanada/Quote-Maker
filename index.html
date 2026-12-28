@@ -24,7 +24,7 @@
 
 <div class="app">
 
-    <!-- EDITOR SIDEBAR -->
+    <!-- LEFT: TOOLS PANEL -->
 
     <aside class="editor">
 
@@ -39,7 +39,6 @@
                 Create branded quotation graphics using the Vantage Canada visual identity.
             </p>
         </div>
-
 
         <!-- QUOTE CONTENT -->
 
@@ -79,73 +78,6 @@
 
         </section>
 
-
-        <!-- DESIGN SETTINGS -->
-
-        <section class="editor-section">
-
-            <div class="section-heading">
-                DESIGN SETTINGS
-            </div>
-
-            <div class="form-group">
-
-                <label for="fontSize">Quotation size</label>
-
-                <input
-                    type="range"
-                    id="fontSize"
-                    min="38"
-                    max="66"
-                    value="54"
-                >
-
-            </div>
-
-            <div class="form-group">
-
-                <label for="quotePosition">Vertical positioning</label>
-
-                <input
-                    type="range"
-                    id="quotePosition"
-                    min="235"
-                    max="430"
-                    value="276"
-                >
-
-            </div>
-
-        </section>
-
-
-        <!-- BRAND ASSETS -->
-
-        <section class="editor-section">
-
-            <div class="section-heading">
-                BRAND ASSETS
-            </div>
-
-            <div class="form-group">
-
-                <label for="logoUpload">Brand mark</label>
-
-                <input
-                    type="file"
-                    id="logoUpload"
-                    accept="image/png,image/webp,image/svg+xml"
-                >
-
-                <p class="helper">
-                    Upload your Vantage Canada brand mark.
-                </p>
-
-            </div>
-
-        </section>
-
-
         <!-- ACTIONS -->
 
         <div class="editor-actions">
@@ -168,7 +100,7 @@
     </aside>
 
 
-    <!-- MAIN PREVIEW WORKSPACE -->
+    <!-- RIGHT: PREVIEW -->
 
     <main class="preview">
 
@@ -206,7 +138,6 @@
                     fill="#000000"
                 />
 
-
                 <!-- Opening quotation mark -->
 
                 <text
@@ -217,7 +148,6 @@
                     font-size="146"
                     font-weight="600"
                 >“</text>
-
 
                 <!-- Main quotation -->
 
@@ -232,7 +162,6 @@
                 >
                     <tspan x="91">Insert quote here</tspan>
                 </text>
-
 
                 <!-- Attribution -->
 
@@ -256,40 +185,18 @@
 
                 </g>
 
-
-                <!-- Brand mark -->
-
-                <image
-                    id="brandMark"
-                    href="assets/vantage-logo.webp"
-                    x="1390"
-                    y="700"
-                    width="220"
-                    height="220"
-                    preserveAspectRatio="xMidYMid meet"
-                />
-
             </svg>
 
         </div>
 
-
-        <!-- PREVIEW FOOTER -->
-
         <div class="preview-footer">
-
             <span>VANTAGE CANADA</span>
-
             <span>QUOTATION SERIES</span>
-
         </div>
 
     </main>
 
 </div>
-
-
-<!-- Application JavaScript -->
 
 <script src="js/app.js"></script>
 
