@@ -1,62 +1,84 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap');
+/* ========================================
+   VANTAGE CANADA — QUOTE STUDIO
+   ======================================== */
 
 :root {
-    --background: #000;
-    --panel: #0a0a0a;
-    --border: #222;
-    --text: #fff;
-    --muted: #888;
+    --black: #080808;
+    --panel: #111111;
+    --panel-raised: #181818;
+    --border: #292929;
+    --white: #f5f5f5;
+    --muted: #858585;
+    --accent: #ffffff;
+    --sidebar-width: 320px;
 }
 
 * {
     box-sizing: border-box;
 }
 
-html,
+html {
+    min-height: 100%;
+    background: var(--black);
+}
+
 body {
     margin: 0;
-    min-height: 100%;
-    background: var(--background);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-}
-
-body {
     min-height: 100vh;
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* LAYOUT */
+/* ========================================
+   MAIN LAYOUT
+   ======================================== */
 
 .app {
     display: grid;
-    grid-template-columns: 320px minmax(0, 1fr);
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
     min-height: 100vh;
-    background: var(--background);
+    width: 100%;
 }
 
-/* EDITOR */
+/* ========================================
+   EDITOR SIDEBAR
+   ======================================== */
 
 .editor {
+    grid-column: 1;
     display: flex;
     flex-direction: column;
-    padding: 32px 24px;
+    min-height: 100vh;
+    padding: 34px 26px;
     background: var(--panel);
     border-right: 1px solid var(--border);
 }
 
+.brand-label {
+    margin-bottom: 64px;
+    color: #a0a0a0;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+}
+
 .editor h1 {
-    margin: 0 0 28px;
-    font-size: 22px;
+    margin: 0 0 36px;
+    color: var(--white);
+    font-size: 25px;
     font-weight: 500;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.9px;
+    line-height: 1.2;
 }
 
 .editor-section {
-    margin-bottom: 20px;
+    margin-bottom: 30px;
 }
 
 .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 26px;
 }
 
 .form-group:last-child {
@@ -65,37 +87,39 @@ body {
 
 .editor label {
     display: block;
-    margin-bottom: 9px;
-    color: #ccc;
-    font-size: 12px;
+    margin-bottom: 11px;
+    color: #c0c0c0;
+    font-size: 11px;
     font-weight: 500;
+    letter-spacing: 0.2px;
 }
 
-/* INPUTS */
+/* ========================================
+   FORM FIELDS
+   ======================================== */
 
 textarea,
 input[type="text"] {
     display: block;
     width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 5px;
+    padding: 14px 13px;
+    border: 1px solid #303030;
+    border-radius: 4px;
     outline: none;
-    background: #000;
-    color: #fff;
+    background: #171717;
+    color: var(--white);
     font-family: 'Inter', sans-serif;
     font-size: 12px;
+    font-weight: 400;
     line-height: 1.7;
+    transition:
+        border-color 160ms ease,
+        background 160ms ease;
 }
 
 textarea {
-    min-height: 130px;
+    min-height: 150px;
     resize: vertical;
-}
-
-textarea:focus,
-input[type="text"]:focus {
-    border-color: #666;
 }
 
 textarea::placeholder,
@@ -103,30 +127,58 @@ input::placeholder {
     color: #666;
 }
 
-/* BUTTONS */
+textarea:hover,
+input[type="text"]:hover {
+    border-color: #454545;
+}
+
+textarea:focus,
+input[type="text"]:focus {
+    border-color: #888;
+    background: #1b1b1b;
+}
+
+/* ========================================
+   ACTION BUTTONS
+   ======================================== */
 
 .editor-actions {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 8px;
+    margin-top: 12px;
 }
 
 button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    min-height: 44px;
-    padding: 12px;
-    border: 1px solid #333;
-    border-radius: 5px;
-    background: #151515;
-    color: #fff;
+    min-height: 45px;
+    padding: 12px 16px;
+    border: 1px solid #353535;
+    border-radius: 4px;
+    background: #1b1b1b;
+    color: var(--white);
     font-family: 'Inter', sans-serif;
-    font-size: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
     cursor: pointer;
+    transition:
+        background 160ms ease,
+        border-color 160ms ease,
+        color 160ms ease;
 }
 
 button:hover {
-    background: #222;
+    background: #262626;
+    border-color: #555;
+}
+
+button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
 }
 
 button:disabled {
@@ -135,36 +187,42 @@ button:disabled {
 }
 
 .export {
-    background: #fff;
-    border-color: #fff;
-    color: #000;
-    font-weight: 600;
+    background: #f5f5f5;
+    border-color: #f5f5f5;
+    color: #080808;
 }
 
 .export:hover {
-    background: #ddd;
+    background: #dcdcdc;
+    border-color: #dcdcdc;
 }
 
 .reset {
     background: transparent;
     color: #999;
+    font-weight: 500;
 }
 
-/* PREVIEW */
+/* ========================================
+   PREVIEW AREA
+   ======================================== */
 
 .preview {
+    grid-column: 2;
     display: flex;
     align-items: center;
     justify-content: center;
     min-width: 0;
     min-height: 100vh;
-    padding: 40px;
-    background: #000;
+    padding: 64px;
+    background: var(--black);
 }
 
 .canvas-container {
     width: 100%;
     max-width: 1200px;
+    overflow: hidden;
+    background: #000;
 }
 
 #artwork {
@@ -174,20 +232,52 @@ button:disabled {
     background: #000;
 }
 
-/* MOBILE */
+/* ========================================
+   RESPONSIVE LAYOUT
+   ======================================== */
 
-@media (max-width: 700px) {
-    .app {
-        grid-template-columns: 1fr;
-    }
-
-    .editor {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
+@media (max-width: 900px) {
+    :root {
+        --sidebar-width: 280px;
     }
 
     .preview {
+        padding: 32px;
+    }
+
+    .editor {
+        padding: 30px 22px;
+    }
+}
+
+@media (max-width: 700px) {
+    .app {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .editor {
+        grid-column: 1;
         min-height: auto;
-        padding: 24px 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 28px 22px;
+    }
+
+    .brand-label {
+        margin-bottom: 36px;
+    }
+
+    .editor h1 {
+        margin-bottom: 28px;
+    }
+
+    .preview {
+        grid-column: 1;
+        min-height: auto;
+        padding: 32px 16px;
+    }
+
+    .canvas-container {
+        width: 100%;
     }
 }
