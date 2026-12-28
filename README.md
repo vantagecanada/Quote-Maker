@@ -12,7 +12,7 @@ A lightweight browser-based tool for creating branded quotation graphics.
 ## Requirements
 
 - Modern web browser
-- Internet connection for Google Fonts (Lora)
+- Internet connection for Google Fonts
 
 ## Running
 
@@ -23,10 +23,3 @@ For local development, you can also use the VS Code Live Server extension.
 ## Export
 
 Graphics export as PNG at 1600 × 900 pixels.
-
-## Brand Specifications
-
-- Background: #000000
-- Typography: Lora
-- Quote colour: #FFFFFF
-- Canvas: 1600 × 900
