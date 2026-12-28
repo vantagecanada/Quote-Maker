@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Vantage Canada | Quote Maker</title>
 
-    <!-- Google Fonts: Lora -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
     <!-- Stylesheet -->
     <link rel="stylesheet" href="css/styles.css">
@@ -20,73 +24,169 @@
 
 <div class="app">
 
+    <!-- EDITOR SIDEBAR -->
+
     <aside class="editor">
 
-        <div class="brand-label">VANTAGE CANADA / STUDIO</div>
+        <div class="brand-label">
+            VANTAGE CANADA / STUDIO
+        </div>
 
-        <h1>Quote Maker</h1>
+        <div class="editor-heading">
+            <h1>Quote Maker</h1>
 
-        <p class="description">
-            Create branded quotation graphics using the official Vantage Canada visual identity.
-        </p>
+            <p class="description">
+                Create branded quotation graphics using the Vantage Canada visual identity.
+            </p>
+        </div>
 
-        <label for="quote">Quotation</label>
-        <textarea id="quote">Insert quote here</textarea>
 
-        <p class="helper">
-            Your quotation automatically wraps to fit the composition.
-        </p>
+        <!-- QUOTE CONTENT -->
 
-        <label for="attribution">Attribution</label>
-        <input
-            type="text"
-            id="attribution"
-            value="Vantage Canada"
-            placeholder="Enter attribution"
-        >
+        <section class="editor-section">
 
-        <label for="fontSize">Quotation size</label>
-        <input
-            type="range"
-            id="fontSize"
-            min="38"
-            max="66"
-            value="54"
-        >
+            <div class="section-heading">
+                QUOTE CONTENT
+            </div>
 
-        <label for="quotePosition">Vertical positioning</label>
-        <input
-            type="range"
-            id="quotePosition"
-            min="235"
-            max="430"
-            value="276"
-        >
+            <div class="form-group">
 
-        <label for="logoUpload">Brand mark</label>
-        <input
-            type="file"
-            id="logoUpload"
-            accept="image/png,image/webp,image/svg+xml"
-        >
+                <label for="quote">Quotation</label>
 
-        <button class="export" id="export">
-            EXPORT PNG · 1600 × 900
-        </button>
+                <textarea
+                    id="quote"
+                    placeholder="Enter your quotation..."
+                >Insert quote here</textarea>
 
-        <button class="reset" id="reset">
-            RESET TEMPLATE
-        </button>
+                <p class="helper">
+                    Your quotation automatically wraps to fit the composition.
+                </p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="attribution">Attribution</label>
+
+                <input
+                    type="text"
+                    id="attribution"
+                    value="Vantage Canada"
+                    placeholder="Enter attribution"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- DESIGN SETTINGS -->
+
+        <section class="editor-section">
+
+            <div class="section-heading">
+                DESIGN SETTINGS
+            </div>
+
+            <div class="form-group">
+
+                <label for="fontSize">Quotation size</label>
+
+                <input
+                    type="range"
+                    id="fontSize"
+                    min="38"
+                    max="66"
+                    value="54"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="quotePosition">Vertical positioning</label>
+
+                <input
+                    type="range"
+                    id="quotePosition"
+                    min="235"
+                    max="430"
+                    value="276"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- BRAND ASSETS -->
+
+        <section class="editor-section">
+
+            <div class="section-heading">
+                BRAND ASSETS
+            </div>
+
+            <div class="form-group">
+
+                <label for="logoUpload">Brand mark</label>
+
+                <input
+                    type="file"
+                    id="logoUpload"
+                    accept="image/png,image/webp,image/svg+xml"
+                >
+
+                <p class="helper">
+                    Upload your Vantage Canada brand mark.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTIONS -->
+
+        <div class="editor-actions">
+
+            <button class="export" id="export">
+                Export PNG
+                <span>1600 × 900</span>
+            </button>
+
+            <button class="reset" id="reset">
+                Reset template
+            </button>
+
+        </div>
+
+        <div class="editor-footer">
+            VANTAGE CANADA · INTERNAL TOOL
+        </div>
 
     </aside>
 
 
+    <!-- MAIN PREVIEW WORKSPACE -->
+
     <main class="preview">
 
-        <div class="preview-header">
-            <span>LIVE PREVIEW</span>
-            <span>16:9 · 1600 × 900</span>
+        <div class="preview-topbar">
+
+            <div class="preview-title">
+                <h2>Preview</h2>
+                <span>Live artwork</span>
+            </div>
+
+            <div class="preview-meta">
+                16:9 &nbsp; / &nbsp; 1600 × 900
+            </div>
+
         </div>
+
+
+        <!-- QUOTE CANVAS -->
 
         <div class="canvas-container">
 
@@ -94,13 +194,20 @@
                 id="artwork"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 1600 900"
+                role="img"
+                aria-label="Vantage Canada quotation preview"
             >
+
+                <!-- Background -->
 
                 <rect
                     width="1600"
                     height="900"
                     fill="#000000"
                 />
+
+
+                <!-- Opening quotation mark -->
 
                 <text
                     x="91"
@@ -110,6 +217,9 @@
                     font-size="146"
                     font-weight="600"
                 >“</text>
+
+
+                <!-- Main quotation -->
 
                 <text
                     id="quoteOutput"
@@ -122,6 +232,9 @@
                 >
                     <tspan x="91">Insert quote here</tspan>
                 </text>
+
+
+                <!-- Attribution -->
 
                 <g fill="#FFFFFF">
 
@@ -136,12 +249,15 @@
                         id="attributionOutput"
                         x="208"
                         y="777"
-                        font-family="Arial, Helvetica, sans-serif"
+                        font-family="Inter, Arial, sans-serif"
                         font-size="47"
                         font-weight="700"
                     >Vantage Canada</text>
 
                 </g>
+
+
+                <!-- Brand mark -->
 
                 <image
                     id="brandMark"
@@ -157,13 +273,23 @@
 
         </div>
 
+
+        <!-- PREVIEW FOOTER -->
+
         <div class="preview-footer">
-            VANTAGE CANADA · QUOTATION SERIES
+
+            <span>VANTAGE CANADA</span>
+
+            <span>QUOTATION SERIES</span>
+
         </div>
 
     </main>
 
 </div>
+
+
+<!-- Application JavaScript -->
 
 <script src="js/app.js"></script>
 
