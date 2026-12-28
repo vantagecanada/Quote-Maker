@@ -1,84 +1,82 @@
-/* ========================================
-   VANTAGE CANADA — QUOTE STUDIO
-   ======================================== */
-
 :root {
     --black: #080808;
     --panel: #111111;
-    --panel-raised: #181818;
+    --surface: #181818;
     --border: #292929;
     --white: #f5f5f5;
     --muted: #858585;
-    --accent: #ffffff;
-    --sidebar-width: 320px;
 }
 
 * {
     box-sizing: border-box;
 }
 
-html {
-    min-height: 100%;
-    background: var(--black);
-}
-
+html,
 body {
     margin: 0;
-    min-height: 100vh;
+    min-height: 100%;
     background: var(--black);
     color: var(--white);
     font-family: 'Inter', sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
-/* ========================================
-   MAIN LAYOUT
-   ======================================== */
+/* MAIN LAYOUT */
 
 .app {
     display: grid;
-    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-columns: 320px minmax(0, 1fr);
     min-height: 100vh;
-    width: 100%;
 }
 
-/* ========================================
-   EDITOR SIDEBAR
-   ======================================== */
+/* EDITOR */
 
 .editor {
-    grid-column: 1;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    padding: 34px 26px;
+    padding: 30px 24px;
     background: var(--panel);
     border-right: 1px solid var(--border);
 }
 
 .brand-label {
-    margin-bottom: 64px;
-    color: #a0a0a0;
+    margin-bottom: 48px;
+    color: var(--muted);
     font-size: 10px;
     font-weight: 600;
-    letter-spacing: 2.2px;
+    letter-spacing: 2px;
 }
 
 .editor h1 {
-    margin: 0 0 36px;
-    color: var(--white);
-    font-size: 25px;
+    margin: 0 0 30px;
+    font-size: 24px;
     font-weight: 500;
-    letter-spacing: -0.9px;
-    line-height: 1.2;
+    letter-spacing: -0.8px;
 }
 
+/* TOOL GROUPS */
+
 .editor-section {
-    margin-bottom: 30px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #141414;
+}
+
+.editor-section::before {
+    content: "CONTENT";
+    display: block;
+    margin-bottom: 22px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
 }
 
 .form-group {
-    margin-bottom: 26px;
+    margin-bottom: 22px;
 }
 
 .form-group:last-child {
@@ -87,39 +85,36 @@ body {
 
 .editor label {
     display: block;
-    margin-bottom: 11px;
-    color: #c0c0c0;
+    margin-bottom: 10px;
+    color: #ccc;
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.2px;
 }
 
-/* ========================================
-   FORM FIELDS
-   ======================================== */
+/* INPUTS */
 
 textarea,
 input[type="text"] {
     display: block;
     width: 100%;
-    padding: 14px 13px;
+    padding: 13px;
     border: 1px solid #303030;
     border-radius: 4px;
     outline: none;
-    background: #171717;
+    background: #0c0c0c;
     color: var(--white);
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.7;
-    transition:
-        border-color 160ms ease,
-        background 160ms ease;
+    font: 12px/1.7 'Inter', sans-serif;
+    transition: border-color 160ms ease;
 }
 
 textarea {
-    min-height: 150px;
+    min-height: 135px;
     resize: vertical;
+}
+
+textarea:focus,
+input[type="text"]:focus {
+    border-color: #777;
 }
 
 textarea::placeholder,
@@ -127,63 +122,43 @@ input::placeholder {
     color: #666;
 }
 
-textarea:hover,
-input[type="text"]:hover {
-    border-color: #454545;
-}
-
-textarea:focus,
-input[type="text"]:focus {
-    border-color: #888;
-    background: #1b1b1b;
-}
-
-/* ========================================
-   ACTION BUTTONS
-   ======================================== */
+/* ACTION GROUP */
 
 .editor-actions {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-top: 12px;
+    gap: 9px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #141414;
+}
+
+.editor-actions::before {
+    content: "EXPORT";
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
 }
 
 button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     width: 100%;
-    min-height: 45px;
-    padding: 12px 16px;
+    min-height: 43px;
+    padding: 12px;
     border: 1px solid #353535;
     border-radius: 4px;
-    background: #1b1b1b;
+    background: #202020;
     color: var(--white);
-    font-family: 'Inter', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.2px;
+    font: 600 11px 'Inter', sans-serif;
     cursor: pointer;
-    transition:
-        background 160ms ease,
-        border-color 160ms ease,
-        color 160ms ease;
+    transition: background 160ms ease;
 }
 
 button:hover {
-    background: #262626;
-    border-color: #555;
-}
-
-button:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-}
-
-button:disabled {
-    opacity: 0.6;
-    cursor: wait;
+    background: #303030;
 }
 
 .export {
@@ -193,36 +168,30 @@ button:disabled {
 }
 
 .export:hover {
-    background: #dcdcdc;
-    border-color: #dcdcdc;
+    background: #ddd;
 }
 
 .reset {
     background: transparent;
-    color: #999;
-    font-weight: 500;
+    color: #aaa;
 }
 
-/* ========================================
-   PREVIEW AREA
-   ======================================== */
+/* PREVIEW */
 
 .preview {
-    grid-column: 2;
     display: flex;
     align-items: center;
     justify-content: center;
     min-width: 0;
     min-height: 100vh;
-    padding: 64px;
-    background: var(--black);
+    padding: 32px 48px;
+    background: #080808;
 }
 
 .canvas-container {
     width: 100%;
-    max-width: 1200px;
-    overflow: hidden;
-    background: #000;
+    max-width: 1000px;
+    margin: auto;
 }
 
 #artwork {
@@ -232,52 +201,21 @@ button:disabled {
     background: #000;
 }
 
-/* ========================================
-   RESPONSIVE LAYOUT
-   ======================================== */
-
-@media (max-width: 900px) {
-    :root {
-        --sidebar-width: 280px;
-    }
-
-    .preview {
-        padding: 32px;
-    }
-
-    .editor {
-        padding: 30px 22px;
-    }
-}
+/* RESPONSIVE */
 
 @media (max-width: 700px) {
     .app {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: 1fr;
     }
 
     .editor {
-        grid-column: 1;
         min-height: auto;
         border-right: none;
         border-bottom: 1px solid var(--border);
-        padding: 28px 22px;
-    }
-
-    .brand-label {
-        margin-bottom: 36px;
-    }
-
-    .editor h1 {
-        margin-bottom: 28px;
     }
 
     .preview {
-        grid-column: 1;
         min-height: auto;
-        padding: 32px 16px;
-    }
-
-    .canvas-container {
-        width: 100%;
+        padding: 28px 16px;
     }
 }
