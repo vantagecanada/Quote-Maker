@@ -7,7 +7,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
-<!-- GOOGLE FONTS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -37,12 +36,30 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 15px;
+  flex-wrap: wrap;
 }
 
 .controls p {
   margin: 0;
   color: #555;
   font-size: 14px;
+}
+
+.control-options {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.format-select {
+  padding: 13px 14px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: white;
+  color: #111;
+  font-size: 14px;
+  cursor: pointer;
 }
 
 .button-group {
@@ -85,7 +102,8 @@ body {
   cursor: wait;
 }
 
-button:focus-visible {
+button:focus-visible,
+select:focus-visible {
   outline: 2px solid #555;
   outline-offset: 3px;
 }
@@ -170,11 +188,125 @@ button:focus-visible {
   outline-offset: 6px;
 }
 
+/* FORMAT-SPECIFIC PREVIEWS */
+
+/* SQUARE */
+
+.quote-card.format-square {
+  aspect-ratio: 1 / 1;
+}
+
+.format-square .quote-mark {
+  top: 10%;
+  font-size: clamp(70px, 10vw, 112px);
+}
+
+.format-square .quote-text {
+  top: 25%;
+  right: 8%;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.3;
+}
+
+.format-square .attribution {
+  bottom: 13%;
+}
+
+.format-square .brand-logo {
+  width: 100px;
+  height: 100px;
+}
+
+/* INSTAGRAM PORTRAIT */
+
+.quote-card.format-portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.format-portrait .quote-mark {
+  top: 10%;
+  font-size: clamp(76px, 10vw, 112px);
+}
+
+.format-portrait .quote-text {
+  top: 23%;
+  left: 7%;
+  right: 7%;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.35;
+}
+
+.format-portrait .attribution {
+  left: 7%;
+  bottom: 14%;
+}
+
+.format-portrait .brand-logo {
+  width: 100px;
+  height: 100px;
+}
+
+/* INSTAGRAM STORY / REEL */
+
+.quote-card.format-story {
+  aspect-ratio: 9 / 16;
+}
+
+.format-story .quote-mark {
+  top: 13%;
+  left: 7%;
+  font-size: clamp(80px, 11vw, 120px);
+}
+
+.format-story .quote-text {
+  top: 24%;
+  left: 7%;
+  right: 7%;
+  font-size: clamp(32px, 4.5vw, 48px);
+  line-height: 1.35;
+}
+
+.format-story .attribution {
+  left: 7%;
+  bottom: 17%;
+  font-size: 30px;
+  gap: 12px;
+}
+
+.format-story .dash {
+  font-size: 30px;
+}
+
+.format-story .brand-logo {
+  width: 110px;
+  height: 110px;
+  right: 7%;
+  bottom: 5%;
+}
+
 /* MOBILE */
 
 @media (max-width: 560px) {
   body {
     padding: 18px 8px;
+  }
+
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .control-options {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .format-select {
+    width: 100%;
+  }
+
+  .button-group {
+    flex-direction: column;
   }
 
   .quote-text {
@@ -192,18 +324,13 @@ button:focus-visible {
     gap: 12px;
   }
 
+  .dash {
+    font-size: inherit;
+  }
+
   .brand-logo {
     width: 75px;
     height: 75px;
-  }
-
-  .controls {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .button-group {
-    flex-direction: column;
   }
 }
 </style>
@@ -215,27 +342,42 @@ button:focus-visible {
 
 <div class="controls">
 
-  <p>
-    Click directly on the quote or attribution to edit.
-  </p>
+  <p>Click directly on the quote or attribution to edit.</p>
 
-  <div class="button-group">
+  <div class="control-options">
 
-    <button
-      class="reset-button"
-      id="resetButton"
-      type="button"
-      onclick="resetTemplate()">
-      Reset Template
-    </button>
+    <select
+      class="format-select"
+      id="formatSelect"
+      aria-label="Choose export format"
+      onchange="changeFormat()">
 
-    <button
-      class="export-button"
-      id="exportButton"
-      type="button"
-      onclick="exportQuote()">
-      Download PNG
-    </button>
+      <option value="landscape">X — Landscape (16:9)</option>
+      <option value="square">Square — X / Instagram</option>
+      <option value="portrait">Instagram — Portrait (4:5)</option>
+      <option value="story">Instagram — Story / Reel (9:16)</option>
+
+    </select>
+
+    <div class="button-group">
+
+      <button
+        class="reset-button"
+        id="resetButton"
+        type="button"
+        onclick="resetTemplate()">
+        Reset Template
+      </button>
+
+      <button
+        class="export-button"
+        id="exportButton"
+        type="button"
+        onclick="exportQuote()">
+        Download PNG
+      </button>
+
+    </div>
 
   </div>
 
@@ -278,11 +420,71 @@ button:focus-visible {
 
 <script>
 
+/* FORMAT SETTINGS */
+
+const formats = {
+  landscape: {
+    width: 1600,
+    height: 900,
+    className: "",
+    filename: "vantage-x-landscape"
+  },
+
+  square: {
+    width: 1080,
+    height: 1080,
+    className: "format-square",
+    filename: "vantage-square"
+  },
+
+  portrait: {
+    width: 1080,
+    height: 1350,
+    className: "format-portrait",
+    filename: "vantage-instagram-portrait"
+  },
+
+  story: {
+    width: 1080,
+    height: 1920,
+    className: "format-story",
+    filename: "vantage-instagram-story"
+  }
+};
+
+const quoteCard = document.getElementById("quoteCard");
+
+/* CHANGE FORMAT */
+
+function changeFormat() {
+
+  const selected = document.getElementById("formatSelect").value;
+  const format = formats[selected];
+
+  quoteCard.classList.remove(
+    "format-square",
+    "format-portrait",
+    "format-story"
+  );
+
+  if (format.className) {
+    quoteCard.classList.add(format.className);
+  }
+
+  quoteCard.style.aspectRatio =
+    `${format.width} / ${format.height}`;
+
+}
+
+/* RESET */
+
 function resetTemplate() {
 
-  document.querySelector(".quote-text").textContent = "Insert quote here";
+  document.querySelector(".quote-text").textContent =
+    "Insert quote here";
 
-  document.querySelector(".attribution-text").textContent = "Attribution";
+  document.querySelector(".attribution-text").textContent =
+    "Attribution";
 
   if (document.activeElement instanceof HTMLElement) {
     document.activeElement.blur();
@@ -290,21 +492,33 @@ function resetTemplate() {
 
 }
 
+/* IMAGE EXPORT */
+
 async function exportQuote() {
 
   const button = document.getElementById("exportButton");
-  const quoteCard = document.getElementById("quoteCard");
+  const selected = document.getElementById("formatSelect").value;
+  const format = formats[selected];
   const logo = document.querySelector(".brand-logo");
+
+  // Save original preview styles
+  const originalStyles = {
+    width: quoteCard.style.width,
+    height: quoteCard.style.height,
+    aspectRatio: quoteCard.style.aspectRatio,
+    maxWidth: quoteCard.style.maxWidth,
+    margin: quoteCard.style.margin
+  };
 
   button.disabled = true;
   button.textContent = "Exporting...";
 
   try {
 
-    // Wait for fonts to load
+    // Wait for fonts
     await document.fonts.ready;
 
-    // Wait for the logo to load
+    // Wait for logo
     if (!logo.complete) {
       await new Promise((resolve, reject) => {
         logo.onload = resolve;
@@ -316,23 +530,37 @@ async function exportQuote() {
       throw new Error("Logo could not be loaded.");
     }
 
-    // Remove editing focus before capturing
+    // Remove editing focus
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
 
-    // Generate image
+    // Set exact export dimensions
+    quoteCard.style.width = `${format.width}px`;
+    quoteCard.style.height = `${format.height}px`;
+    quoteCard.style.aspectRatio = "auto";
+    quoteCard.style.maxWidth = "none";
+    quoteCard.style.margin = "0";
+
+    // Wait for layout to update
+    await new Promise(resolve => requestAnimationFrame(resolve));
+
+    // Generate high-resolution PNG
     const canvas = await html2canvas(quoteCard, {
       backgroundColor: "#000000",
       scale: 4,
+      width: format.width,
+      height: format.height,
+      windowWidth: format.width,
+      windowHeight: format.height,
       useCORS: true,
       logging: false
-  });
+    });
 
     // Download PNG
     const link = document.createElement("a");
 
-    link.download = "vantage-canada-quote.png";
+    link.download = `${format.filename}.png`;
     link.href = canvas.toDataURL("image/png");
 
     link.click();
@@ -340,9 +568,19 @@ async function exportQuote() {
   } catch (error) {
 
     console.error(error);
-    alert("Image export failed. Check that your logo file is available and try again.");
+
+    alert(
+      "Image export failed. Check that your logo file is available and try again."
+    );
 
   } finally {
+
+    // Restore preview dimensions
+    quoteCard.style.width = originalStyles.width;
+    quoteCard.style.height = originalStyles.height;
+    quoteCard.style.aspectRatio = originalStyles.aspectRatio;
+    quoteCard.style.maxWidth = originalStyles.maxWidth;
+    quoteCard.style.margin = originalStyles.margin;
 
     button.disabled = false;
     button.textContent = "Download PNG";
@@ -350,6 +588,9 @@ async function exportQuote() {
   }
 
 }
+
+// Initialize format
+changeFormat();
 
 </script>
 
