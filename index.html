@@ -57,6 +57,7 @@ body {
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
+  transition: background .2s ease;
 }
 
 .export-button {
@@ -77,6 +78,16 @@ body {
 
 .reset-button:hover {
   background: #ddd;
+}
+
+.export-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+button:focus-visible {
+  outline: 2px solid #555;
+  outline-offset: 3px;
 }
 
 /* QUOTE TEMPLATE */
@@ -122,7 +133,7 @@ body {
   display: flex;
   align-items: center;
   gap: 18px;
-  font-size: 30px;
+  font-size: 40px;
   font-weight: 700;
   font-family: 'Inter', sans-serif;
 }
@@ -131,20 +142,23 @@ body {
   font-size: 1.8em;
   line-height: .5;
   font-weight: 700;
+  flex-shrink: 0;
+  user-select: none;
 }
 
 .attribution-text {
-  font-size: 40px;
+  font-size: inherit;
   font-weight: 700;
   font-family: 'Inter', sans-serif;
+  outline: none;
 }
 
 .brand-logo {
   position: absolute;
   right: 2%;
   bottom: 3%;
-  width: 120px;
-  height: 120px;
+  width: 110px;
+  height: 110px;
   object-fit: contain;
 }
 
@@ -162,16 +176,24 @@ body {
     padding: 18px 8px;
   }
 
-  .quote-card {
-    min-height: 300px;
+  .quote-text {
+    top: 29%;
+    font-size: clamp(20px, 5vw, 28px);
   }
 
-  .quote-text {
-    top: 31%;
+  .quote-mark {
+    font-size: 68px;
   }
 
   .attribution {
     bottom: 10%;
+    font-size: clamp(19px, 4.5vw, 26px);
+    gap: 12px;
+  }
+
+  .brand-logo {
+    width: 75px;
+    height: 75px;
   }
 
   .controls {
@@ -201,6 +223,7 @@ body {
     <button
       class="reset-button"
       id="resetButton"
+      type="button"
       onclick="resetTemplate()">
       Reset Template
     </button>
@@ -208,6 +231,7 @@ body {
     <button
       class="export-button"
       id="exportButton"
+      type="button"
       onclick="exportQuote()">
       Download PNG
     </button>
@@ -220,23 +244,27 @@ body {
 
 <main class="quote-card" id="quoteCard">
 
-  <div class="quote-mark">“</div>
+  <div class="quote-mark" aria-hidden="true">“</div>
 
   <p
     class="quote-text"
     contenteditable="true"
-    spellcheck="true">Insert quote here</p>
+    spellcheck="true"
+    role="textbox"
+    aria-label="Quote text">Insert quote here</p>
 
-<div class="attribution">
+  <div class="attribution">
 
-  <span class="dash">—</span>
+    <span class="dash" aria-hidden="true">—</span>
 
-  <span
-    class="attribution-text"
-    contenteditable="true"
-    spellcheck="true">Attribution</span>
+    <span
+      class="attribution-text"
+      contenteditable="true"
+      spellcheck="true"
+      role="textbox"
+      aria-label="Quote attribution">Attribution</span>
 
-</div>
+  </div>
 
   <img
     src="vantage-logo.webp"
@@ -245,14 +273,19 @@ body {
 
 </main>
 
-<!-- IMAGE EXPORT AND RESET -->
+<!-- RESET AND IMAGE EXPORT -->
 
 <script>
 
 function resetTemplate() {
 
   document.querySelector(".quote-text").textContent = "Insert quote here";
+
   document.querySelector(".attribution-text").textContent = "Attribution";
+
+  if (document.activeElement instanceof HTMLElement) {
+    document.activeElement.blur();
+  }
 
 }
 
@@ -260,20 +293,42 @@ async function exportQuote() {
 
   const button = document.getElementById("exportButton");
   const quoteCard = document.getElementById("quoteCard");
+  const logo = document.querySelector(".brand-logo");
 
   button.disabled = true;
   button.textContent = "Exporting...";
 
   try {
 
+    // Wait for fonts to load
     await document.fonts.ready;
 
+    // Wait for the logo to load
+    if (!logo.complete) {
+      await new Promise((resolve, reject) => {
+        logo.onload = resolve;
+        logo.onerror = reject;
+      });
+    }
+
+    if (!logo.naturalWidth) {
+      throw new Error("Logo could not be loaded.");
+    }
+
+    // Remove editing focus before capturing
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+
+    // Generate image
     const canvas = await html2canvas(quoteCard, {
       backgroundColor: "#000000",
       scale: 2,
-      useCORS: true
+      useCORS: true,
+      logging: false
     });
 
+    // Download PNG
     const link = document.createElement("a");
 
     link.download = "vantage-canada-quote.png";
@@ -284,7 +339,7 @@ async function exportQuote() {
   } catch (error) {
 
     console.error(error);
-    alert("Image export failed. Please try again.");
+    alert("Image export failed. Check that your logo file is available and try again.");
 
   } finally {
 
