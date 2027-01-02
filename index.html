@@ -324,10 +324,10 @@ async function exportQuote() {
     // Generate image
     const canvas = await html2canvas(quoteCard, {
       backgroundColor: "#000000",
-      scale: 2,
+      scale: 4,
       useCORS: true,
       logging: false
-    });
+  });
 
     // Download PNG
     const link = document.createElement("a");
