@@ -227,19 +227,16 @@ body {
     contenteditable="true"
     spellcheck="true">Insert quote here</p>
 
-  <div class="attribution">
+<div class="attribution">
 
-    <span
-      class="dash"
-      contenteditable="true"
-      spellcheck="false">—</span>
+  <span class="dash">—</span>
 
-    <span
-      class="attribution-text"
-      contenteditable="true"
-      spellcheck="true">Attribution</span>
+  <span
+    class="attribution-text"
+    contenteditable="true"
+    spellcheck="true">Attribution</span>
 
-  </div>
+</div>
 
   <img
     src="vantage-logo.webp"
@@ -255,7 +252,6 @@ body {
 function resetTemplate() {
 
   document.querySelector(".quote-text").textContent = "Insert quote here";
-  document.querySelector(".dash").textContent = "—";
   document.querySelector(".attribution-text").textContent = "Attribution";
 
 }
