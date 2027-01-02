@@ -1,172 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Quote Maker</title>
 
-    <title>Vantage Canada | Quote Studio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f4f4f4;
+      color: #222;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    h1 {
+      text-align: center;
+    }
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    input, textarea, button {
+      box-sizing: border-box;
+      width: 100%;
+      margin: 8px 0 16px;
+      padding: 12px;
+      font: inherit;
+    }
 
-    <link rel="stylesheet" href="./css/styles.css">
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      border: none;
+      background: #222;
+      color: white;
+      cursor: pointer;
+    }
+
+    #preview {
+      margin-top: 24px;
+      padding: 30px;
+      background: white;
+      border-left: 5px solid #222;
+    }
+
+    #quoteText {
+      font-size: 1.5rem;
+      line-height: 1.4;
+    }
+
+    #authorText {
+      margin-top: 16px;
+      text-align: right;
+      color: #666;
+    }
+  </style>
 </head>
 
 <body>
 
-    <div class="app">
+  <h1>Custom Quote Maker</h1>
 
-        <!-- LEFT EDITOR PANEL -->
+  <label for="quoteInput">Your quote</label>
+  <textarea
+    id="quoteInput"
+    placeholder="Enter your quote..."
+  ></textarea>
 
-        <aside class="editor">
+  <label for="authorInput">Author</label>
+  <input
+    id="authorInput"
+    type="text"
+    placeholder="Enter the author's name"
+  >
 
-            <!-- BRAND HEADER -->
+  <button onclick="makeQuote()">Create Quote</button>
 
-            <header class="brand-header">
-                <div class="brand-name">VANTAGE CANADA</div>
-                <h1>Quote Studio</h1>
-                <p>Create and export quotation graphics.</p>
-            </header>
-
-            <!-- QUOTE TOOLS -->
-
-            <section class="editor-section">
-
-                <div class="section-header">
-                    <h2>Quote Tools</h2>
-                    <span>CONTENT</span>
-                </div>
-
-                <div class="form-group">
-                    <label for="quote">Quotation</label>
-                    <textarea
-                        id="quote"
-                        placeholder="Enter your quotation..."
-                    >Insert quote here</textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="attribution">Attribution</label>
-                    <input
-                        id="attribution"
-                        type="text"
-                        value="Vantage Canada"
-                        placeholder="Enter attribution"
-                    >
-                </div>
-
-            </section>
-
-            <!-- EXPORT TOOLS -->
-
-            <section class="actions-section">
-
-                <div class="section-header">
-                    <h2>Export</h2>
-                </div>
-
-                <div class="editor-actions">
-                    <button type="button" class="export" id="export">
-                        Export PNG
-                    </button>
-
-                    <button type="button" class="reset" id="reset">
-                        Reset
-                    </button>
-                </div>
-
-            </section>
-
-            <footer class="editor-footer">
-                VANTAGE CANADA
-            </footer>
-
-        </aside>
-
-
-        <!-- RIGHT PREVIEW PANEL -->
-
-        <main class="preview">
-
-            <header class="preview-header">
-                <div>
-                    <h2>Artwork Preview</h2>
-                    <p>Live quotation preview</p>
-                </div>
-
-                <span class="preview-dimensions">1600 × 900</span>
-            </header>
-
-            <section class="preview-content">
-
-                <div class="canvas-container">
-
-                    <svg
-                        id="artwork"
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 1600 900"
-                        role="img"
-                        aria-label="Vantage Canada quotation artwork"
-                    >
-
-                        <rect
-                            width="1600"
-                            height="900"
-                            fill="#000000"
-                        />
-
-                        <text
-                            x="91"
-                            y="187"
-                            fill="#FFFFFF"
-                            font-family="Lora, Georgia, serif"
-                            font-size="146"
-                            font-weight="600"
-                        >“</text>
-
-                        <text
-                            id="quoteOutput"
-                            x="91"
-                            y="316"
-                            fill="#FFFFFF"
-                            font-family="Lora, Georgia, serif"
-                            font-size="54"
-                            font-weight="400"
-                        >
-                            <tspan x="91">Insert quote here</tspan>
-                        </text>
-
-                        <rect
-                            x="112"
-                            y="760"
-                            width="61"
-                            height="6"
-                            fill="#FFFFFF"
-                        />
-
-                        <text
-                            id="attributionOutput"
-                            x="208"
-                            y="777"
-                            fill="#FFFFFF"
-                            font-family="Inter, Arial, sans-serif"
-                            font-size="47"
-                            font-weight="700"
-                        >Vantage Canada</text>
-
-                    </svg>
-
-                </div>
-
-            </section>
-
-        </main>
-
+  <section id="preview">
+    <div id="quoteText">
+      “Your quote will appear here.”
     </div>
 
-    <script src="./js/app.js"></script>
+    <div id="authorText">
+      — Author
+    </div>
+  </section>
+
+  <script>
+    function makeQuote() {
+      const quote = document
+        .getElementById("quoteInput")
+        .value.trim();
+
+      const author = document
+        .getElementById("authorInput")
+        .value.trim();
+
+      document.getElementById("quoteText").textContent =
+        quote ? "“" + quote + "”" : "“Your quote will appear here.”";
+
+      document.getElementById("authorText").textContent =
+        author ? "— " + author : "— Author";
+    }
+  </script>
 
 </body>
 </html>
