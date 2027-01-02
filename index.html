@@ -134,19 +134,20 @@
       bottom: 11.8%;
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: clamp(19px, 2.7vw, 30px);
+      gap: 16px;
+      font-size: clamp(21px, 3vw, 33px);
       font-weight: 600;
       font-family: 'Inter', sans-serif;
     }
 
     .dash {
       font-family: 'Lora', Georgia, serif;
-      font-size: inherit;
+      font-size: 1.15em;
       font-weight: 600;
       line-height: .5;
       flex-shrink: 0;
       user-select: none;
+      letter-spacing: 1px;
     }
 
     .attribution-text {
@@ -160,7 +161,7 @@
       position: absolute;
       right: 2%;
       bottom: 3%;
-      width: 10%;
+      width: 11%;
       height: auto;
       aspect-ratio: 1 / 1;
       object-fit: contain;
@@ -186,7 +187,7 @@
 
       .attribution {
         bottom: 10%;
-        gap: 8px;
+        gap: 10px;
       }
 
       .controls {
@@ -302,19 +303,15 @@
 
         const logo = document.querySelector(".brand-logo");
 
-        // Wait for fonts and logo
         await document.fonts.ready;
         await waitForLogo(logo);
 
-        // Remove editing outlines
         if (document.activeElement instanceof HTMLElement) {
           document.activeElement.blur();
         }
 
-        // Allow the browser to update the preview
         await new Promise(resolve => requestAnimationFrame(resolve));
 
-        // Render at 1920 x 1080, then scale to 3840 x 2160
         const canvas = await html2canvas(quoteCard, {
           backgroundColor: "#000000",
           scale: 2,
@@ -332,36 +329,41 @@
 
             const clonedCard = clonedDoc.getElementById("quoteCard");
 
-            // Set exact export dimensions
             clonedCard.style.width = "1920px";
             clonedCard.style.height = "1080px";
             clonedCard.style.maxWidth = "none";
             clonedCard.style.aspectRatio = "auto";
             clonedCard.style.margin = "0";
 
-            // Quote mark
+            // QUOTE MARK
+
             const quoteMark = clonedCard.querySelector(".quote-mark");
             quoteMark.style.fontSize = "195px";
 
-            // Quote text
+            // QUOTE TEXT
+
             const quoteText = clonedCard.querySelector(".quote-text");
             quoteText.style.top = "26%";
             quoteText.style.fontSize = "70px";
 
-            // Attribution
+            // ATTRIBUTION
+
             const attribution = clonedCard.querySelector(".attribution");
             attribution.style.bottom = "11.8%";
-            attribution.style.fontSize = "52px";
-            attribution.style.gap = "20px";
+            attribution.style.fontSize = "58px";
+            attribution.style.gap = "28px";
 
-            // Logo
+            const dash = clonedCard.querySelector(".dash");
+            dash.style.fontSize = "1.15em";
+
+            // LOGO
+
             const clonedLogo = clonedCard.querySelector(".brand-logo");
-            clonedLogo.style.width = "192px";
-            clonedLogo.style.height = "192px";
+            clonedLogo.style.width = "211px";
+            clonedLogo.style.height = "211px";
           }
         });
 
-        // Convert canvas to PNG
         const blob = await new Promise((resolve, reject) => {
           canvas.toBlob((result) => {
             if (result) {
@@ -372,7 +374,6 @@
           }, "image/png");
         });
 
-        // Download
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
 
