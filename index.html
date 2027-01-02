@@ -121,6 +121,7 @@ body {
   bottom: 11.8%;
   display: flex;
   align-items: center;
+  gap: 18px;
   font-size: 40px;
   font-weight: 700;
   font-family: 'Inter', sans-serif;
@@ -129,7 +130,13 @@ body {
 .dash {
   font-size: 1.8em;
   line-height: .5;
-  font-weight: 400;
+  font-weight: 700;
+}
+
+.attribution-text {
+  font-size: 40px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
 }
 
 .brand-logo {
@@ -218,9 +225,7 @@ body {
   <p
     class="quote-text"
     contenteditable="true"
-    spellcheck="true">
-    Insert quote here
-  </p>
+    spellcheck="true">Insert quote here</p>
 
   <div class="attribution">
 
@@ -228,6 +233,11 @@ body {
       class="dash"
       contenteditable="true"
       spellcheck="false">—</span>
+
+    <span
+      class="attribution-text"
+      contenteditable="true"
+      spellcheck="true">Attribution</span>
 
   </div>
 
@@ -246,6 +256,7 @@ function resetTemplate() {
 
   document.querySelector(".quote-text").textContent = "Insert quote here";
   document.querySelector(".dash").textContent = "—";
+  document.querySelector(".attribution-text").textContent = "Attribution";
 
 }
 
