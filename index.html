@@ -76,7 +76,7 @@ body {
   line-height: .8;
   font-weight: bold;
 }
-  
+
 .quote-text {
   position: absolute;
   top: 29.5%;
@@ -90,15 +90,13 @@ body {
   overflow-wrap: anywhere;
   outline: none;
 }
-  
+
 .attribution {
   position: absolute;
   left: 7%;
   bottom: 11.8%;
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.2vw, 34px);
-  max-width: 75%;
   font-size: clamp(19px, 3vw, 38px);
   font-weight: 700;
   font-family: Arial, sans-serif;
@@ -108,11 +106,6 @@ body {
   font-size: 1.8em;
   line-height: .5;
   font-weight: 400;
-}
-
-.author {
-  outline: none;
-  overflow-wrap: anywhere;
 }
 
 /* LOGO */
@@ -167,7 +160,7 @@ body {
 <div class="controls">
 
   <p>
-    Click directly on the quote or author to edit.
+    Click directly on the quote to edit.
   </p>
 
   <button
@@ -194,16 +187,7 @@ body {
   </p>
 
   <div class="attribution">
-
     <span class="dash">—</span>
-
-    <span
-      class="author"
-      contenteditable="true"
-      spellcheck="true">
-      Vantage Canada
-    </span>
-
   </div>
 
   <img
